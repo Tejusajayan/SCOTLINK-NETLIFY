@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { SITE_IMAGES } from "@/data/site-config";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 interface SEOProps {
     title: string;
@@ -14,7 +15,7 @@ export function SEO({ title, description, keywords, canonical, image, noindex }:
     const siteTitle = "Scotlink";
     const fullTitle = `${title} | ${siteTitle}`;
 
-    const metaImage = image || SITE_IMAGES.logo;
+    const metaImage = resolveImageUrl(image) || resolveImageUrl(SITE_IMAGES.logo);
 
     return (
         <Helmet>

@@ -1,4 +1,5 @@
 import { CLIENT_LOGOS } from "@/data/clients";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 export function ClientCarousel() {
   const displayLogos = [...CLIENT_LOGOS].sort((a, b) => a.order - b.order);
@@ -23,25 +24,28 @@ export function ClientCarousel() {
               animationDuration: `${duplicatedLogos.length * 5}s`,
             }}
           >
-            {duplicatedLogos.map((logo, index) => (
-              <div
-                key={`${logo.id}-${index}`}
-                className="flex-shrink-0 w-40 h-20 mx-6 flex items-center justify-center"
-                data-testid={`logo-client-${index}`}
-              >
-                {logo.imageUrl ? (
-                  <img
-                    src={logo.imageUrl}
-                    alt={`${logo.name} company logo`}
-                    className="max-w-full max-h-full object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-muted rounded-lg flex items-center justify-center">
-                    <span className="text-muted-foreground font-medium text-sm">{logo.name}</span>
-                  </div>
-                )}
-              </div>
-            ))}
+            {duplicatedLogos.map((logo, index) => {
+              const logoUrl = resolveImageUrl(logo.imageUrl);
+              return (
+                <div
+                  key={`${logo.id}-${index}`}
+                  className="flex-shrink-0 w-40 h-20 mx-6 flex items-center justify-center"
+                  data-testid={`logo-client-${index}`}
+                >
+                  {logoUrl ? (
+                    <img
+                      src={logoUrl}
+                      alt={`${logo.name} company logo`}
+                      className="max-w-full max-h-full object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-muted rounded-lg border border-dashed border-muted-foreground/30 flex items-center justify-center px-3 text-center">
+                      <span className="text-muted-foreground font-medium text-sm">{logo.name}</span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

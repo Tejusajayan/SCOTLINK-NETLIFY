@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, X, ImageIcon } from "lucide-react";
 import { SEO } from "@/components/seo";
 import { GALLERY_IMAGES, GALLERY_CATEGORIES } from "@/data/gallery";
 import { SITE_IMAGES } from "@/data/site-config";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 export default function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -13,6 +14,7 @@ export default function Gallery() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const images = [...GALLERY_IMAGES].sort((a, b) => a.order - b.order);
+  const heroImageUrl = resolveImageUrl(SITE_IMAGES.galleryHero);
 
   const filteredImages = selectedCategory === "All"
     ? images
@@ -38,13 +40,15 @@ export default function Gallery() {
         description="View our latest projects showcasing our professional lashing, packing, and cargo securing work."
       />
       <section className="relative py-20 lg:py-28 bg-[#2D3748]" data-testid="section-gallery-hero">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={SITE_IMAGES.galleryHero}
-            alt="Gallery of professional cargo services"
-            className="w-full h-full object-cover"
-          />
-        </div>
+        {heroImageUrl && (
+          <div className="absolute inset-0 opacity-20">
+            <img
+              src={heroImageUrl}
+              alt="Gallery of professional cargo services"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#2D3748] via-[#2D3748]/90 to-[#2D3748]/80" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4" data-testid="text-gallery-title">
@@ -80,27 +84,40 @@ export default function Gallery() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredImages.map((image, index) => (
-                <div
-                  key={image.id}
-                  className="relative group cursor-pointer overflow-hidden rounded-lg aspect-[4/3]"
-                  onClick={() => openLightbox(index)}
-                  data-testid={`gallery-image-${image.id}`}
-                >
-                  <img
-                    src={image.imageUrl}
-                    alt={image.caption || "Gallery image"}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300" />
-                  <div className="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div>
-                      <p className="text-white font-medium">{image.caption}</p>
-                      <p className="text-white/70 text-sm">{image.category}</p>
-                    </div>
+              {filteredImages.map((image, index) => {
+                const resolvedUrl = resolveImageUrl(image.imageUrl);
+                return (
+                  <div
+                    key={image.id}
+                    className="relative group cursor-pointer overflow-hidden rounded-lg aspect-[4/3] bg-muted"
+                    onClick={() => openLightbox(index)}
+                    data-testid={`gallery-image-${image.id}`}
+                  >
+                    {resolvedUrl ? (
+                      <>
+                        <img
+                          src={resolvedUrl}
+                          alt={image.caption || "Gallery image"}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300" />
+                        <div className="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          <div>
+                            <p className="text-white font-medium">{image.caption}</p>
+                            <p className="text-white/70 text-sm">{image.category}</p>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="w-full h-full border border-dashed border-border flex flex-col items-center justify-center p-4 text-center gap-2 text-muted-foreground">
+                        <ImageIcon className="w-10 h-10" />
+                        <p className="font-medium text-sm text-foreground">{image.caption}</p>
+                        <span className="text-xs uppercase tracking-wider">{image.category}</span>
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -143,11 +160,18 @@ export default function Gallery() {
             )}
 
             <div className="aspect-video flex items-center justify-center p-8">
-              <img
-                src={filteredImages[currentImageIndex]?.imageUrl}
-                alt={filteredImages[currentImageIndex]?.caption || "Gallery image"}
-                className="max-w-full max-h-full object-contain"
-              />
+              {resolveImageUrl(filteredImages[currentImageIndex]?.imageUrl) ? (
+                <img
+                  src={resolveImageUrl(filteredImages[currentImageIndex]?.imageUrl)}
+                  alt={filteredImages[currentImageIndex]?.caption || "Gallery image"}
+                  className="max-w-full max-h-full object-contain"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-3 text-white/60">
+                  <ImageIcon className="w-14 h-14" />
+                  <span className="text-sm uppercase tracking-wider">Image Placeholder</span>
+                </div>
+              )}
             </div>
 
             <div className="p-4 text-center">

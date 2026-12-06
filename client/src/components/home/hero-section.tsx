@@ -2,14 +2,19 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Shield, Package } from "lucide-react";
 import { SITE_IMAGES } from "@/data/site-config";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 export function HeroSection() {
+  const heroBg = resolveImageUrl(SITE_IMAGES.heroBackground);
+
   return (
-    <section className="relative min-h-[90vh] flex items-center" data-testid="section-hero">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${SITE_IMAGES.heroBackground})` }}
-      />
+    <section className="relative min-h-[90vh] flex items-center bg-[#2D3748]" data-testid="section-hero">
+      {heroBg && (
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${heroBg})` }}
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40" />
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

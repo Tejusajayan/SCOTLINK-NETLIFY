@@ -1,22 +1,17 @@
-import logoAsset from "@assets/LOGO.png";
-import heroAsset from "@assets/industrial_shipping__dca51243.jpg";
-import teamAsset from "@assets/warehouse_logistics__23b6dc46.jpg";
-
 /**
- * Site-wide images.
+ * Site-wide Cloudinary image URLs.
  *
- * You can replace any of these with a direct cloud image URL
- * (e.g. Cloudinary, AWS S3, Google Cloud Storage, ImgBB, BunnyCDN, etc.):
- *   heroBackground: "https://res.cloudinary.com/your-cloud/image/upload/v1/hero.jpg",
+ * Replace each "PASTE_CLOUDINARY_URL_HERE" placeholder with your Cloudinary URL, e.g.:
+ *   "https://res.cloudinary.com/<cloud_name>/image/upload/v1/scotlink/hero.jpg"
  */
 export const SITE_IMAGES = {
-  logo: logoAsset,
-  heroBackground: heroAsset,
-  aboutHero: teamAsset,
-  servicesHero: heroAsset,
-  galleryHero: heroAsset,
-  whyChooseUsHero: heroAsset,
-  contactHero: heroAsset,
+  logo: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1796554801/LOGO_epywwo.png",
+  heroBackground: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1796554801/industrial_shipping__dca51243_powhec.jpg",
+  aboutHero: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1796554801/industrial_shipping__dca51243_powhec.jpg",
+  servicesHero: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1796554801/industrial_shipping__dca51243_powhec.jpg",
+  galleryHero: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1796554801/industrial_shipping__dca51243_powhec.jpg",
+  whyChooseUsHero: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1796554801/industrial_shipping__dca51243_powhec.jpg",
+  contactHero: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1796554801/industrial_shipping__dca51243_powhec.jpg",
 };
 
 export const SITE_CONFIG = {

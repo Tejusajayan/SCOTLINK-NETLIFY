@@ -19,11 +19,13 @@ import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle } from "lucide-r
 import { SEO } from "@/components/seo";
 import { contactFormSchema, type ContactFormData } from "@/lib/contact-schema";
 import { SITE_CONFIG, SITE_IMAGES } from "@/data/site-config";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 export default function Contact() {
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const heroImageUrl = resolveImageUrl(SITE_IMAGES.contactHero);
 
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
@@ -88,13 +90,15 @@ export default function Contact() {
         description="Get in touch with Scotlink Logistics for a free consultation and quote for your lashing and packing needs."
       />
       <section className="relative py-20 lg:py-28 bg-[#2D3748]" data-testid="section-contact-hero">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={SITE_IMAGES.contactHero}
-            alt="Contact Scotlink Logistics for Cargo Securing Services"
-            className="w-full h-full object-cover opacity-100"
-          />
-        </div>
+        {heroImageUrl && (
+          <div className="absolute inset-0 opacity-20">
+            <img
+              src={heroImageUrl}
+              alt="Contact Scotlink Logistics for Cargo Securing Services"
+              className="w-full h-full object-cover opacity-100"
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#2D3748] via-[#2D3748]/90 to-[#2D3748]/80" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4" data-testid="text-contact-title">

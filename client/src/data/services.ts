@@ -1,10 +1,3 @@
-import autoImage from "@assets/automobile_car_vehic_1b402b37.jpg";
-import heavyImage from "@assets/heavy_machinery_equi_09b3c560.jpg";
-import woodenImage from "@assets/wooden_crate_packing_50a7b666.jpg";
-import palletImage from "@assets/palletization_wareho_ae154d1b.jpg";
-import bundlingImage from "@assets/cargo_bundling_strap_d7a882d9.jpg";
-import heroImage from "@assets/industrial_shipping__dca51243.jpg";
-
 export interface WorkflowStep {
   title: string;
   description?: string;
@@ -18,13 +11,13 @@ export interface StaticService {
   fullDescription: string;
   importance: string;
   /**
-   * Accepts either a bundled asset import or an external cloud image URL
-   * (e.g. "https://res.cloudinary.com/your-cloud/image/upload/...").
+   * Paste your Cloudinary image URL here
+   * (e.g. "https://res.cloudinary.com/<cloud_name>/image/upload/v1/services/service.jpg").
    */
   imageUrl: string;
   workflowSteps: WorkflowStep[];
   /**
-   * List of image URLs (cloud links or bundled assets) shown on the service detail page.
+   * List of Cloudinary image URLs shown on the service detail page.
    */
   galleryImages: string[];
   features: string[];
@@ -36,119 +29,130 @@ export const SERVICES: StaticService[] = [
   {
     id: "1",
     slug: "automobile-lashing",
-    title: "Automobile Lashing",
+    title: "Automobile & Heavy Machinery Lashing",
     shortDescription:
-      "Professional securing of vehicles for safe transportation across all distances.",
+      "Secure and professional lashing solutions for vehicles and heavy machinery to ensure safe global transportation.",
     fullDescription:
-      "Our specialized team uses premium-grade wheel straps, soft tie-downs, and container anchoring systems to secure passenger cars, SUVs, luxury vehicles, and commercial vans inside shipping containers, flat racks, and Ro-Ro vessels.\n\nEvery vehicle is carefully positioned, chocked, and lashed using non-abrasive tensioning gear so there is zero movement or contact damage throughout sea, land, or multimodal transit.",
+      "Scotlink Logistics provides expert lashing services for automobiles, industrial equipment, and heavy-duty machinery to ensure safe and reliable transport across sea, land, and air routes. Using certified lashing materials, heavy-grade belts, chains, and customized securing techniques, our team ensures cargo remains completely stable throughout transit.Whether you’re shipping luxury cars, construction equipment, forklifts, generators, or oversized machinery, Scotlink Logistics delivers top-tier lashing solutions tailored to your cargo’s size, weight, and structure. Our trained specialists follow strict safety standards and international shipping guidelines to prevent even the slightest movement during handling or transportation.",
     importance:
-      "Vehicles are high-value assets susceptible to shifting, suspension stress, and bodywork scratches during ocean or road transport. Proper multi-point lashing eliminates movement under heavy braking, vessel rolling, and port handling, ensuring vehicles arrive in showroom condition.",
-    imageUrl: autoImage,
+      "Proper lashing is essential to prevent cargo movement, tipping, friction damage, and high-value loss during transit. Poorly secured vehicles or machinery can cause massive financial losses and safety hazards. Scotlink Logistics professional lashing ensures full protection of your cargo, minimizing risks, avoiding transit damage, and guaranteeing complete peace of mind.",
+    imageUrl: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765531342/WhatsApp_Image_2025-12-11_at_6.10.56_PM_hzyr3o.jpg",
     workflowSteps: [
       {
-        title: "Vehicle Inspection",
-        description: "Pre-loading condition check and container cleanliness verification.",
+        title: "Inspection & Assessment",
+        description: "We examine the vehicle or machinery dimensions, weight, and anchor points to determine the correct lashing method.",
       },
       {
-        title: "Positioning & Chocking",
-        description: "Precision placement with wheel chocks and protective spacing.",
+        title: "Material Preparation",
+        description: "High-tension belts, chains, chocks, and securing equipment are prepared according to cargo requirements.",
       },
       {
-        title: "Multi-Point Lashing",
-        description: "Securing with certified soft straps and ratchet tensioners.",
+        title: "Professional Lashing",
+        description: "Our team securely lashes the cargo using certified materials to prevent any movement.",
       },
       {
-        title: "Final Quality Check",
-        description: "Tension audit and photographic documentation before sealing.",
+        title: "Final Safety Check",
+        description: "A complete inspection is done to ensure tightness, balance, and compliance with international safety standards.",
       },
     ],
-    galleryImages: [autoImage, heroImage],
+    galleryImages: [
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765521024/WhatsApp_Image_2025-12-11_at_5.52.54_PM_v076m6.jpg",
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765521024/WhatsApp_Image_2025-12-11_at_5.04.42_PM_nyd0wu.jpg",
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765521029/WhatsApp_Image_2025-12-11_at_6.13.17_PM_gxsfei.jpg",
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765521023/WhatsApp_Image_2025-12-11_at_5.04.40_PM_y4nrog.jpg"
+    ],
     features: [
-      "Non-abrasive wheel & chassis straps",
-      "Heavy-duty wooden wheel chocks",
-      "Single and multi-car container loading",
-      "Luxury & classic vehicle protection",
-      "Compliant with international shipping standards",
+      "Certified lashing materials and equipment",
+      "Trained and experienced lashing professionals",
+      "Suitable for cars, SUVs, trucks, machinery, and equipment",
+      "Compliance with international shipping standards",
+      "Damage prevention and maximum cargo stability",
     ],
     enabled: true,
     order: 1,
   },
   {
     id: "2",
-    slug: "heavy-equipment-lashing",
-    title: "Heavy Equipment Lashing",
+    slug: "wooden-box-packing",
+    title: "Wooden Box Packing",
     shortDescription:
-      "Specialized lashing solutions for heavy machinery and industrial equipment.",
+      "Strong, customized wooden box packing for fragile, heavy, and export-grade cargo protection.",
     fullDescription:
-      "We provide engineered securing solutions for excavators, cranes, generators, transformers, CNC machines, and oversized industrial cargo on flat racks, open-top containers, and breakbulk vessels.\n\nOur crew calculates load distribution, center of gravity, and lashing angles using high-tensile chains, turnbuckles, wire ropes, and heavy timber blocking to keep extreme weights locked in place.",
+      "Scotlink Logistics offers high-quality wooden box packing solutions designed to protect your cargo from external impact, vibration, moisture, and rough handling during shipping. Our wooden boxes are crafted using durable, heat-treated, ISPM-15-compliant timber suitable for international export. From delicate machinery parts to household goods, electronics, industrial equipment, and irregular-shaped cargo, Scotlink Logistics provides fully customized packing options based on size, weight, and fragility. Our packing ensures maximum strength, long-distance durability, and complete safety",
     importance:
-      "Overweight and out-of-gauge machinery poses major safety and financial risks if inadequately restrained. Certified heavy lashing protects port workers, vessels, and multimillion-dollar machinery from shifting under dynamic marine forces.",
-    imageUrl: heavyImage,
+      "Wooden box packing is essential for safeguarding sensitive cargo against breakage, compression, and environmental conditions. With strong structural support, it ensures safe export movement, making your cargo fully ready for international shipping standards.",
+    imageUrl: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765528073/COVER-1_x3i3iz.jpg",
     workflowSteps: [
       {
-        title: "Load Assessment",
-        description: "Evaluating weight, dimensions, center of gravity, and lashing points.",
+        title: "Cargo Assessment",
+        description: "We analyze the dimensions, weight, and fragility of the cargo to design the right wooden box.",
       },
       {
-        title: "Blocking & Bracing",
-        description: "Installing heavy timber cribbing and steel stoppers on the deck/flat rack.",
+        title: "Box Fabrication",
+        description: "Custom wooden boxes are built using heat-treated and export-approved wood.",
       },
       {
-        title: "Chain & Belt Tensioning",
-        description: "Applying rated chains, shackles, and turnbuckles at optimal angles.",
+        title: "Cargo Placement",
+        description: "The cargo is carefully placed with protective padding and stabilizers.",
       },
       {
-        title: "Safety Certification",
-        description: "Thorough tension inspection and sign-off prior to dispatch.",
+        title: "Sealing & Securement",
+        description: "The box is closed, nailed, strapped, and prepared for shipment.",
       },
     ],
-    galleryImages: [heavyImage, heroImage],
+    galleryImages: [
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765526332/WhatsApp_Image_2025-12-11_at_5.07.12_PM_nqkprq.jpg",
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765526332/WhatsApp_Image_2025-12-11_at_5.07.12_PM_nqkprq.jpg",
+    ],
     features: [
-      "High-tensile chains, wire ropes & turnbuckles",
-      "Flat rack & open-top container specialists",
-      "Custom timber blocking and bracing",
-      "Out-of-gauge (OOG) cargo expertise",
-      "Trained heavy-rigging crew",
+      "ISPM-15 certified wooden boxes",
+      "Custom sizes for any cargo type",
+      "Strong, durable, and export-ready",
+      "Ideal for fragile and sensitive items",
+      "Enhanced shock and vibration protection.",
     ],
     enabled: true,
     order: 2,
   },
   {
     id: "3",
-    slug: "wooden-packing",
-    title: "Wooden Packing",
+    slug: "partition-in-container",
+    title: "Partition in Container",
     shortDescription:
-      "Custom wooden crates and packaging for fragile and valuable items.",
+      "Customized container partitions for safe cargo segregation and optimized container usage.",
     fullDescription:
-      "Our skilled carpenters fabricate custom wooden crates, export boxes, skids, and internal partitions tailored to the exact geometry of your machinery, electronics, glass, or fragile industrial components.\n\nWe use heat-treated, ISPM-15 compliant timber along with moisture barriers, VCI anti-corrosion wraps, foam cushioning, and shock protection for global export.",
+      "Scotlink Logistics provides professional partitioning solutions inside shipping containers to separate different types of cargo, prevent shifting, and maximize container space utilization. Our team custom-builds wooden, metal, or hybrid partitions depending on the cargo weight and protection levels required. Partitioning is ideal when loading mixed cargo, fragile items, vehicles, machinery, or cargo requiring isolation. Scotlink Logistics ensures every partition is securely fitted, stable, and compliant with international shipping safety standards.",
     importance:
-      "Standard packaging often fails under stacking loads, forklift handling, and humid marine climates. Custom-engineered wooden crating safeguards sensitive equipment from impact, vibration, and moisture while meeting international customs quarantine rules.",
-    imageUrl: woodenImage,
+      "Partitions prevent cargo from colliding, shifting, or getting damaged during transit. They also help in optimized loading, improved safety, and better space management — essential for businesses transporting mixed goods.",
+    imageUrl: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765523150/WhatsApp_Image_2025-12-11_at_5.11.48_PM_1_j7gdnk.jpg",
     workflowSteps: [
       {
-        title: "Cargo Measurement",
-        description: "On-site measurement and assessment of fragility and weight.",
+        title: "Cargo Planning",
+        description: "We design a customized container layout based on cargo type and quantity.",
       },
       {
-        title: "Custom Crate Design",
-        description: "Building ISPM-15 certified timber bases, walls, and bracing.",
+        title: "Partition Construction",
+        description: "Strong wooden or metal dividers are built and installed inside the container.",
       },
       {
-        title: "Protective Lining",
-        description: "Adding moisture barriers, desiccants, and shock-absorbing foam.",
+        title: "Cargo Loading",
+        description: "Goods are loaded carefully into each partitioned section.",
       },
       {
-        title: "Sealing & Marking",
-        description: "Securing lids, stenciling handling symbols, and export labeling.",
+        title: "Final Strength Check",
+        description: "We ensure full stability and secure fitting before sealing the container.",
       },
     ],
-    galleryImages: [woodenImage, palletImage],
+    galleryImages: [
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765523151/WhatsApp_Image_2025-12-11_at_5.11.48_PM_krcy7n.jpg",
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765523149/WhatsApp_Image_2025-12-11_at_5.11.48_PM_2_jgziff.jpg",
+    ],
     features: [
-      "ISPM-15 heat-treated export timber",
-      "Custom sizes for any cargo geometry",
-      "Moisture barrier & vacuum-foil options",
-      "Internal foam & shock-mount bracing",
-      "On-site or warehouse crating available",
+      "Suitable for mixed cargo and fragile goods",
+      "Custom-built wooden or metal partitions",
+      "Prevents cargo movement and collision",
+      "Improves container space utilization",
+      "Complies with global shipping standards",
     ],
     enabled: true,
     order: 3,
@@ -158,80 +162,43 @@ export const SERVICES: StaticService[] = [
     slug: "palletization",
     title: "Palletization",
     shortDescription:
-      "Efficient pallet solutions for organized and stackable cargo handling.",
+      "Standardized pallet packing for safe, stable, and efficient cargo handling and transportation.",
     fullDescription:
-      "We offer complete palletization services using standard Euro, UK, and custom-built wooden pallets combined with heavy-duty stretch wrapping, corner boards, and strapping.\n\nWhether consolidating loose cartons, drums, bags, or industrial parts, our palletization optimizes warehouse space, container cube utilization, and forklift safety.",
+      "Scotlink Logistics offers professional palletization services using high-quality wooden and plastic pallets suitable for export cargo. Palletizing helps organize goods, improve stability, simplify loading/unloading, and offer additional protection during transit. Our palletization process includes shrink-wrapping, strapping, cushioning, and weight distribution to ensure your cargo stays stable and damage-free. Whether it’s cartons, machinery parts, FMCG goods, or mixed cargo, Scotlink Logistics ensures proper packing that meets international shipping standards.",
     importance:
-      "Loose cargo slows down loading, increases labor costs, and suffers higher damage rates during transit. Proper palletization unitizes goods for fast mechanical handling, stable stacking, and clean inventory control.",
-    imageUrl: palletImage,
+      "Palletization prevents cargo from falling, tilting, or deforming during transit. It enhances logistic efficiency, reduces handling time, improves safety, and ensures compliance with warehouse and export requirements.",
+    imageUrl: "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765520679/WhatsApp_Image_2025-12-11_at_5.07.13_PM_tdyton.jpg",
     workflowSteps: [
       {
-        title: "Sorting & Grouping",
-        description: "Organizing cartons or units by weight, size, and destination.",
+        title: "Cargo Sorting",
+        description: "Cargo is segregated and grouped based on type and weight.",
       },
       {
-        title: "Pallet Selection",
-        description: "Choosing heat-treated standard or custom-sized pallets.",
+        title: "Pallet Preparation",
+        description: "Strong wooden/plastic pallets are selected according to cargo needs.",
       },
       {
         title: "Stacking & Wrapping",
-        description: "Balanced layering with edge protectors and industrial stretch film.",
+        description: "Goods are arranged, strapped, and shrink-wrapped for stability.",
       },
       {
-        title: "Strapping & Labeling",
-        description: "Cross-strapping for stability and clear barcode/shipping labels.",
+        title: "Final QC",
+        description: "Our team checks weight balance, wrapping tightness, and transit readiness.",
       },
     ],
-    galleryImages: [palletImage, bundlingImage],
+    galleryImages: [
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765520679/WhatsApp_Image_2025-12-11_at_5.07.13_PM_tdyton.jpg",
+      "https://res.cloudinary.com/do3zh3ch8/image/upload/v1765520678/WhatsApp_Image_2025-12-11_at_5.08.35_PM_l0vnoc.jpg",
+    ],
     features: [
-      "Standard & custom ISPM-15 pallets",
-      "High-tension stretch & shrink wrapping",
-      "Edge protectors & top-cap sheets",
-      "Drum, carton & bag unitization",
-      "Maximized container space efficiency",
+      "Export-grade pallet packing",
+      "Shrink-wrapping and strapping included",
+      "Compatible with all warehouse systems",
+      "Suitable for cartons, equipment, and mixed cargo",
+      "Improves stability and loading efficiency",
     ],
     enabled: true,
     order: 4,
-  },
-  {
-    id: "5",
-    slug: "bundling-service",
-    title: "Bundling Service",
-    shortDescription:
-      "Professional bundling and strapping for secure cargo grouping.",
-    fullDescription:
-      "Our bundling services consolidate pipes, steel profiles, timber, extrusions, and multiple loose items into tight, manageable units using high-strength PET/steel strapping and protective dunnage.\n\nWe ensure uniform tension and protective edge padding so bundles remain intact during crane lifts, forklift transfers, and long-haul transport.",
-    importance:
-      "Unbundled long or loose materials can scatter, bend, or create severe handling hazards during loading and unloading. Tightly engineered bundling streamlines freight movement and minimizes surface abrasion.",
-    imageUrl: bundlingImage,
-    workflowSteps: [
-      {
-        title: "Material Alignment",
-        description: "Grouping and squaring cargo items with timber spacers if needed.",
-      },
-      {
-        title: "Edge & Surface Protection",
-        description: "Placing protective pads where straps contact finished surfaces.",
-      },
-      {
-        title: "High-Tension Strapping",
-        description: "Securing with heavy-duty PET or steel bands at calculated intervals.",
-      },
-      {
-        title: "Handling Check",
-        description: "Verifying bundle rigidity for safe crane or forklift lifting.",
-      },
-    ],
-    galleryImages: [bundlingImage, heroImage],
-    features: [
-      "Heavy-duty PET & steel strapping",
-      "Timber dunnage & separator placement",
-      "Surface & corner scratch protection",
-      "Ideal for pipes, steel & profiles",
-      "Fast turnaround at port or warehouse",
-    ],
-    enabled: true,
-    order: 5,
   },
 ];
 

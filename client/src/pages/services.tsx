@@ -1,10 +1,11 @@
 import { Link } from "wouter";
 import { Layout } from "@/components/layout/layout";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Car, Truck, Package, Layers, Link2 } from "lucide-react";
+import { ArrowRight, Car, Truck, Package, Layers, Link2, ImageIcon } from "lucide-react";
 import { SEO } from "@/components/seo";
 import { getEnabledServices } from "@/data/services";
 import { SITE_IMAGES } from "@/data/site-config";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 const iconMap: Record<string, typeof Car> = {
   "automobile-lashing": Car,
@@ -16,6 +17,7 @@ const iconMap: Record<string, typeof Car> = {
 
 export default function Services() {
   const services = getEnabledServices();
+  const heroImageUrl = resolveImageUrl(SITE_IMAGES.servicesHero);
 
   return (
     <Layout>
@@ -24,13 +26,15 @@ export default function Services() {
         description="Comprehensive lashing and packing solutions including automobile lashing, heavy equipment lashing, wooden packing, palletization, and bundling services."
       />
       <section className="relative py-20 lg:py-28 bg-[#2D3748]" data-testid="section-services-hero">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={SITE_IMAGES.servicesHero}
-            alt="Professional cargo lashing services"
-            className="w-full h-full object-cover"
-          />
-        </div>
+        {heroImageUrl && (
+          <div className="absolute inset-0 opacity-20">
+            <img
+              src={heroImageUrl}
+              alt="Professional cargo lashing services"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#2D3748] via-[#2D3748]/90 to-[#2D3748]/80" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4" data-testid="text-services-hero-title">
@@ -64,6 +68,7 @@ export default function Services() {
           <div className="space-y-8">
             {services.map((service, index) => {
               const IconComponent = iconMap[service.slug] || Package;
+              const serviceImageUrl = resolveImageUrl(service.imageUrl);
               return (
                 <Link key={service.id} href={`/services/${service.slug}`}>
                   <Card
@@ -73,12 +78,19 @@ export default function Services() {
                     data-testid={`card-service-full-${service.slug}`}
                   >
                     <div className={`flex flex-col lg:flex-row ${index % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
-                      <div className="relative lg:w-2/5 h-64 lg:h-auto overflow-hidden rounded-t-lg lg:rounded-t-none lg:rounded-l-lg">
-                        <img
-                          src={service.imageUrl}
-                          alt={`${service.title} - Professional cargo securing service`}
-                          className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                        />
+                      <div className="relative lg:w-2/5 h-64 lg:h-auto min-h-[16rem] overflow-hidden rounded-t-lg lg:rounded-t-none lg:rounded-l-lg bg-muted">
+                        {serviceImageUrl ? (
+                          <img
+                            src={serviceImageUrl}
+                            alt={`${service.title} - Professional cargo securing service`}
+                            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 flex flex-col items-center justify-center gap-2 text-white/60">
+                            <ImageIcon className="w-10 h-10" />
+                            <span className="text-xs font-medium uppercase tracking-wider">Service Image</span>
+                          </div>
+                        )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent lg:bg-gradient-to-r" />
                         <div className="absolute bottom-4 left-4 w-14 h-14 bg-primary rounded-lg flex items-center justify-center">
                           <IconComponent className="w-7 h-7 text-primary-foreground" />

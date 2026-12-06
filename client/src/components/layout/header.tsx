@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Anchor } from "lucide-react";
 import { SITE_CONFIG, SITE_IMAGES } from "@/data/site-config";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -18,6 +19,7 @@ export function Header() {
   const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const logoUrl = resolveImageUrl(SITE_IMAGES.logo);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,7 +40,16 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
-            <img src={SITE_IMAGES.logo} alt={SITE_CONFIG.companyName} className="h-20 w-auto object-contain" />
+            {logoUrl ? (
+              <img src={logoUrl} alt={SITE_CONFIG.companyName} className="h-20 w-auto object-contain" />
+            ) : (
+              <div className="flex items-center gap-2">
+                <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                  <Anchor className="w-6 h-6 text-primary-foreground" />
+                </div>
+                <span className="text-xl font-bold text-foreground">{SITE_CONFIG.companyName}</span>
+              </div>
+            )}
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1" data-testid="nav-desktop">

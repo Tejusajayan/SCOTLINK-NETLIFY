@@ -2,9 +2,10 @@ import { useParams, Link } from "wouter";
 import { Layout } from "@/components/layout/layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, ArrowLeft, CheckCircle, Car, Truck, Package, Layers, Link2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, Car, Truck, Package, Layers, Link2, ImageIcon } from "lucide-react";
 import { SEO } from "@/components/seo";
 import { getServiceBySlug } from "@/data/services";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 const iconMap: Record<string, typeof Car> = {
   "automobile-lashing": Car,
@@ -43,22 +44,25 @@ export default function ServiceDetail() {
 
   const IconComponent = iconMap[slug] || Package;
   const displayFeatures = service.features.length > 0 ? service.features : defaultFeatures;
+  const heroImageUrl = resolveImageUrl(service.imageUrl);
 
   return (
     <Layout>
       <SEO
         title={service.title}
         description={service.shortDescription || service.title}
-        image={service.imageUrl}
+        image={heroImageUrl}
       />
-      <section className="relative py-20 lg:py-28" data-testid="section-service-hero">
-        <div className="absolute inset-0">
-          <img
-            src={service.imageUrl}
-            alt={`${service.title} - Professional cargo securing service`}
-            className="w-full h-full object-cover"
-          />
-        </div>
+      <section className="relative py-20 lg:py-28 bg-[#2D3748]" data-testid="section-service-hero">
+        {heroImageUrl && (
+          <div className="absolute inset-0">
+            <img
+              src={heroImageUrl}
+              alt={`${service.title} - Professional cargo securing service`}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link href="/services" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
@@ -168,15 +172,27 @@ export default function ServiceDetail() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {service.galleryImages.map((imageUrl, index) => (
-                <div key={index} className="relative aspect-video rounded-lg overflow-hidden group">
-                  <img
-                    src={imageUrl}
-                    alt={`${service.title} gallery image ${index + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ))}
+              {service.galleryImages.map((rawUrl, index) => {
+                const resolvedUrl = resolveImageUrl(rawUrl);
+                return (
+                  <div key={index} className="relative aspect-video rounded-lg overflow-hidden group bg-muted">
+                    {resolvedUrl ? (
+                      <img
+                        src={resolvedUrl}
+                        alt={`${service.title} gallery image ${index + 1}`}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full border border-dashed border-border flex flex-col items-center justify-center gap-2 text-muted-foreground">
+                        <ImageIcon className="w-8 h-8" />
+                        <span className="text-xs font-medium uppercase tracking-wider">
+                          Gallery Image {index + 1}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

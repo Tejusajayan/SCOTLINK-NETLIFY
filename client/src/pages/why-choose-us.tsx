@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { SEO } from "@/components/seo";
 import { SITE_IMAGES } from "@/data/site-config";
+import { resolveImageUrl } from "@/lib/image-utils";
 
 const reasons = [
   {
@@ -85,6 +86,8 @@ const reasons = [
 ];
 
 export default function WhyChooseUs() {
+  const heroImageUrl = resolveImageUrl(SITE_IMAGES.whyChooseUsHero);
+
   return (
     <Layout>
       <SEO
@@ -92,13 +95,15 @@ export default function WhyChooseUs() {
         description="Discover why Scotlink Logistics is the preferred choice for industrial packing and lashing services in Dubai."
       />
       <section className="relative py-20 lg:py-28 bg-[#2D3748]" data-testid="section-why-hero">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={SITE_IMAGES.whyChooseUsHero}
-            alt="Why choose Scotlink Logistics"
-            className="w-full h-full object-cover"
-          />
-        </div>
+        {heroImageUrl && (
+          <div className="absolute inset-0 opacity-20">
+            <img
+              src={heroImageUrl}
+              alt="Why choose Scotlink Logistics"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#2D3748] via-[#2D3748]/90 to-[#2D3748]/80" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4" data-testid="text-why-hero-title">
